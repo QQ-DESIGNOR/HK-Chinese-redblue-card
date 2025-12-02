@@ -1,0 +1,5 @@
+{
+  "name": "RedBlue Hanzi - Vocabulary Generator",
+  "description": "Upload images or PDFs to automatically extract Chinese vocabulary (Traditional), generating flashcards in Red/Blue style for printing or learning.",
+  "requestFramePermissions": []
+}

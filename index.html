@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RedBlue Hanzi Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@400;600;900&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+    <script>
+      // Safety shim for process.env to prevent "process is not defined" crashes in browser environments
+      window.process = window.process || { env: {} };
+    </script>
+    <style>
+      /* Utility for PDF generation page breaks - Used ONLY for System Print / Screen Preview */
+      .pdf-page-break {
+        page-break-after: always;
+        break-after: page;
+      }
+
+      /* Styles applied specifically during PDF generation to clean up the UI */
+      .pdf-mode {
+        width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+      }
+
+      .pdf-mode .page-container {
+        box-shadow: none !important;
+        margin: 0 !important;
+        border: none !important;
+        width: 210mm !important;
+        /* CRITICAL FIX: Height 270mm + break-inside: avoid.
+           1. 270mm leaves ~27mm space on A4, guaranteeing the NEXT block won't fit, forcing a natural break.
+           2. break-inside: avoid prevents the engine from splitting a block. 
+        */
+        height: 270mm !important; 
+        max-height: 270mm !important;
+        transform: none !important;
+        display: block; 
+        overflow: hidden !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      
+      .pdf-mode #printable-root {
+        gap: 0 !important;
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      /* Custom styles for printing on physical paper (System Print) */
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 0;
+        }
+        body, html {
+          margin: 0;
+          padding: 0;
+          width: 210mm;
+          height: 297mm;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          background-color: white !important;
+        }
+        
+        /* Hide UI elements */
+        .no-print {
+          display: none !important;
+        }
+
+        /* Ensure the printable root takes over */
+        #printable-root {
+          display: block !important;
+          width: 100%;
+          height: 100%;
+          position: absolute;
+          top: 0;
+          left: 0;
+          margin: 0;
+          padding: 0;
+        }
+
+        .page-container {
+          page-break-after: always;
+          break-after: page;
+          margin: 0;
+          width: 210mm;
+          height: 297mm;
+          overflow: hidden;
+          background: white;
+          box-shadow: none !important;
+          border: none !important;
+        }
+        
+        /* Prevent blank page at end if last element has break */
+        .page-container:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
+
+        /* Remove shadow/scaling for actual print */
+        .print-preview-wrapper {
+          transform: none !important;
+          box-shadow: none !important;
+          margin: 0 !important;
+          border: none !important;
+        }
+      }
+      
+      /* Handwriting font classes */
+      .font-kai {
+        font-family: 'Ma Shan Zheng', cursive;
+      }
+      
+      /* Standard Textbook KaiTi */
+      .font-kaiti {
+        font-family: "KaiTi", "STKaiti", "BiauKai", "标楷体", "楷体", "AR PL UKai CN", "AR PL ZenKai CNS", "SimKai", serif;
+      }
+
+      .font-serif-tc {
+        font-family: 'Noto Serif TC', serif;
+      }
+      .font-calligraphy {
+        font-family: 'Zhi Mang Xing', cursive;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+    <!-- Entry point for the React App -->
+    <script type="module" src="./index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
